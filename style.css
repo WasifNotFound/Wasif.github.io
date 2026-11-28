@@ -117,3 +117,19 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-
 .node.on { box-shadow: 0 0 10px 2px var(--accent); }
 
 @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+
+/* Download panel: opens when a card is clicked */
+.more { margin-left: 1rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer;
+  font: 500 .95rem "Bricolage Grotesque", system-ui, sans-serif;
+  text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
+.more:hover { color: var(--ink); }
+.more:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.dl { display: grid; grid-template-rows: 1fr; }
+.dl > div { overflow: hidden; }
+.card .dl-btn { display: inline-block; margin-top: 1rem; padding: .55rem 1.2rem; border-radius: 99px;
+  background: var(--accent); color: #fff; text-decoration: none; }
+.card .dl-btn:hover { box-shadow: 0 8px 24px -8px rgba(91, 124, 255, .7); }
+.js .has-files { cursor: pointer; }
+.js .dl { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s, visibility 0s .35s; }
+.js .card.open .dl { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .35s, visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .js .dl, .js .card.open .dl { transition: none; } }
