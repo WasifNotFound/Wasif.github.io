@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Semester in Research</title>
+  <script>document.documentElement.className = 'js'; // lets CSS hide cards only when JS runs</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Icon sprite: reused by the header and contact links -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- HEADER: put your photo at assets/me.jpg. Edit name, tagline and the social links (USERNAME, email) here. -->
+  <header class="hero">
+    <img class="avatar" src="assests/me.jpeg" alt="Portrait of Wasif">
+    <div>
+      <h1>Wasif</h1>
+      <p class="tagline">First-year Electrical Engineering student at HBKU. I build things and write about research. ⚡ 🔬 🤖</p>
+      <nav class="socials" aria-label="Social links">
+        <a href="https://github.com/USERNAME" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/USERNAME" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:you@example.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="timeline" aria-label="Semester timeline">
+      <!-- The spine: grey track plus an accent fill whose height script.js sets on scroll -->
+      <div class="spine" aria-hidden="true"><i class="fill"></i><i class="orb"></i></div>
+
+      <ol>
+        <!--
+          HOW TO EDIT A CARD
+          - .date: the date label (shown on the opposite side of the card)
+          - data-n: the big faint number behind the card
+          - .sticker: any emoji
+          - .pill: course or paper type; h2: title; p: short description
+          - href: path to the paper's own page
+          Cards alternate left/right automatically (odd = left, even = right).
+        -->
+
+        <!-- 1. Paper card -->
+        <li class="item">
+          <span class="node" aria-hidden="true"></span>
+          <span class="date">Weeks 3–6, Sep 2026</span>
+          <article class="card" data-n="01">
+            <span class="sticker" aria-hidden="true">🎨</span>
+            <span class="pill">Visual analysis</span>
+            <h2>Visual Analysis: Zainul Abedin’s Famine Sketch (1943)</h2>
+            <p>A close reading of Abedin’s sketches of the Bengal famine and how line and composition carry grief.</p>
+            <a href="pages/famine.html" aria-label="Read: Visual Analysis, Zainul Abedin’s Famine Sketch">Read</a>
+          </article>
+        </li>
+
+        <!-- 2. Break card -->
+        <li class="item">
+          <span class="node" aria-hidden="true"></span>
+          <span class="date">Mid Oct 2026</span>
+          <article class="card break" data-n="02">
+            <span class="sticker" aria-hidden="true">☕</span>
+            <p class="label">Mid-semester break</p>
+          </article>
+        </li>
+
+        <!-- 3. Paper card -->
+        <li class="item">
+          <span class="node" aria-hidden="true"></span>
+          <span class="date">Weeks 8–12, Oct–Nov 2026</span>
+          <article class="card" data-n="03">
+            <span class="sticker" aria-hidden="true">🏎️</span>
+            <span class="pill">Ethnography</span>
+            <h2>Ethnography: Asphalt 9 Discord Club</h2>
+            <p>An ethnography of a racing club on Discord: its norms, member roles and shared language.</p>
+            <a href="pages/asphalt9.html" aria-label="Read: Ethnography, Asphalt 9 Discord Club">Read</a>
+          </article>
+        </li>
+
+        <!-- 4. Paper card -->
+        <li class="item">
+          <span class="node" aria-hidden="true"></span>
+          <span class="date">Weeks 12–15, Nov–Dec 2026</span>
+          <article class="card" data-n="04">
+            <span class="sticker" aria-hidden="true">🤖</span>
+            <span class="pill">Primary research</span>
+            <h2>STEAMHub Primary Research</h2>
+            <p>Survey, interview and observation work on the robotics community at STEAMHub.</p>
+            <a href="pages/steamhub.html" aria-label="Read: STEAMHub Primary Research">Read</a>
+          </article>
+        </li>
+
+        <!-- 5. Break card -->
+        <li class="item">
+          <span class="node" aria-hidden="true"></span>
+          <span class="date">Dec 2026 – Jan 2027</span>
+          <article class="card break" data-n="05">
+            <span class="sticker" aria-hidden="true">❄️</span>
+            <p class="label">Winter break</p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACT: change the email in the button and the social links -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact me</h2>
+      <p>Have a question about my research, or want to work on something together? Send me a message.</p>
+      <a class="btn" href="mailto:you@example.com">Email me</a>
+      <nav class="socials" aria-label="More ways to reach me">
+        <a href="https://github.com/USERNAME" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/USERNAME" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:you@example.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+      </nav>
+    </section>
+  </main>
+
+</body>
+</html>

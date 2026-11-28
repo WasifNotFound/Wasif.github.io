@@ -1,0 +1,119 @@
+/* COLORS: change --accent to restyle the spine, nodes, pills, links and particles */
+:root {
+  color-scheme: dark;
+  --bg: #040405; --card: #0b0c0f; --ink: #E8E9ED; --muted: #9097A5;
+  --border: #23262E; --accent: #5B7CFF; --radius: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.05rem/1.65 "Source Serif 4", Georgia, serif; }
+h1, h2, .pill, .date, .card a, .label, .btn { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+header, main { position: relative; z-index: 1; }
+#bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; } /* particle canvas */
+
+/* Header: photo left, name + tagline + icon buttons right */
+.hero { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 5vw, 3.5rem);
+  padding: 4.5rem 1.5rem 4rem; border-bottom: 1px solid var(--border); }
+.avatar { width: clamp(150px, 24vw, 260px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #14161b; }
+h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.1rem); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.tagline { max-width: 20em; margin: .8rem 0 1.2rem; color: var(--muted); font-style: italic; font-size: 1.15rem; line-height: 1.4; }
+.socials { display: flex; flex-wrap: wrap; gap: .6rem; }
+.socials a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: #14161b; color: var(--muted); transition: background .2s, color .2s, transform .2s; }
+.socials a:hover { background: var(--accent); color: #fff; transform: translateY(-3px); }
+.socials svg { width: 22px; height: 22px; fill: currentColor; }
+@media (max-width: 640px) { .hero { flex-direction: column; text-align: center; } .socials { justify-content: center; } }
+
+/* Timeline frame and spine */
+.timeline { position: relative; max-width: 980px; margin: 0 auto; padding: 4rem 1.5rem; }
+.spine { position: absolute; top: 4rem; bottom: 4rem; left: 50%; width: 2px; margin-left: -1px; background: var(--border); }
+.fill { display: block; width: 100%; height: 0; background: var(--accent); } /* height set in script.js */
+ol { margin: 0; padding: 0; list-style: none; }
+
+/* Each item is a 3-column grid: card | node | date (swapped on even items) */
+.item { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: center; margin-bottom: 4rem; }
+.item:last-child { margin-bottom: 0; }
+.node { grid-column: 2; grid-row: 1; justify-self: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--border); transition: background .3s, border-color .3s; }
+.node.on { background: var(--accent); border-color: var(--accent); } /* filled once scrolled to */
+.date { grid-row: 1; grid-column: 3; padding: 0 1.5rem; color: var(--muted); font-size: .95rem; }
+.item .card { grid-column: 1; grid-row: 1; justify-self: end; }
+.item:nth-child(even) .card { grid-column: 3; justify-self: start; }
+.item:nth-child(even) .date { grid-column: 1; text-align: right; }
+
+/* Cards */
+.card { position: relative; isolation: isolate; overflow: hidden; width: 100%; max-width: 400px;
+  padding: 1.4rem 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.card::before { /* big outlined number behind the content */
+  content: attr(data-n); position: absolute; right: .6rem; bottom: -1.5rem; z-index: -1;
+  font: 700 7rem/1 "Bricolage Grotesque", sans-serif; color: transparent;
+  -webkit-text-stroke: 2px var(--border); opacity: .8; transition: opacity .25s, -webkit-text-stroke-color .25s; }
+.card h2 { margin: .7rem 0 .4rem; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.01em; }
+.card p { margin: 0 0 1rem; color: var(--muted); font-size: .98rem; }
+.pill { display: inline-block; padding: .1rem .75rem; border: 1px solid var(--accent); border-radius: 99px;
+  color: var(--accent); font-size: .82rem; font-weight: 500; }
+.card a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.sticker { position: absolute; top: .7rem; right: .9rem; font-size: 1.5rem; transform: rotate(10deg); transition: transform .25s; }
+
+/* Card hover: lift, accent border and glow, accent number, sticker wiggle */
+.card:hover, .card:focus-within, .js .card.in:hover, .js .card.in:focus-within {
+  transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 10px 40px -10px rgba(91, 124, 255, .45); }
+.card:hover::before, .card:focus-within::before { -webkit-text-stroke-color: var(--accent); opacity: .4; }
+.card:hover .sticker { transform: rotate(-8deg) scale(1.25); }
+
+/* Break cards: smaller, dashed, no link */
+.card.break { max-width: 250px; padding: 1rem 1.2rem; text-align: center; background: transparent; border-style: dashed; }
+.break::before { font-size: 4.5rem; bottom: -.9rem; }
+.break .sticker { position: static; display: block; font-size: 1.8rem; transform: none; }
+.break:hover .sticker { transform: scale(1.25); }
+.break .label { margin: 0; color: var(--muted); font-weight: 500; }
+
+/* Scroll reveal: small 20px slide, only when JS is running */
+.js .card { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .35s, border-color .25s, box-shadow .25s; }
+.js .card.in { opacity: 1; transform: none; }
+
+/* Contact section at the end */
+.contact { max-width: 640px; margin: 0 auto; padding: 4rem 1.5rem 6rem; text-align: center; border-top: 1px solid var(--border); }
+.contact h2 { margin: 0 0 .6rem; font-size: 2rem; letter-spacing: -.02em; }
+.contact p { margin: 0 0 1.8rem; color: var(--muted); }
+.btn { display: inline-block; padding: .8rem 1.8rem; border-radius: 99px; background: var(--accent); color: #fff;
+  font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px -8px rgba(91, 124, 255, .7); }
+.contact .socials { justify-content: center; margin-top: 1.8rem; }
+
+/* Under 768px: one column, spine on the left */
+@media (max-width: 767px) {
+  .spine { left: calc(1.5rem + 20px); }
+  .item { grid-template-columns: 40px 1fr; align-items: start; row-gap: .6rem; }
+  .item .node { grid-column: 1; grid-row: 1; margin-top: 4px; }
+  .item .date, .item:nth-child(even) .date { grid-column: 2; grid-row: 1; padding: 0; text-align: left; }
+  .item .card, .item:nth-child(even) .card { grid-column: 2; grid-row: 2; justify-self: stretch; max-width: none; }
+}
+
+/* Reduced motion: no slide, fade, lift or transitions */
+@media (prefers-reduced-motion: reduce) {
+  .js .card, .node, .btn, .socials a, .sticker, .card::before { transition: none; }
+  .js .card { opacity: 1; transform: none; }
+  .js .card.in:hover, .js .card.in:focus-within, .btn:hover, .socials a:hover { transform: none; }
+}
+
+
+/* Neon circle at the tip of the spine fill (position set in script.js) */
+.orb { position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; background: #fff; pointer-events: none;
+  box-shadow: 0 0 100px 2px var(--accent), 0 0 18px 6px var(--accent), 0 0 40px 12px rgba(91, 124, 255, 0.363);
+  animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse {
+  50% { box-shadow: 0 0 8px 3px var(--accent), 0 0 26px 9px var(--accent), 0 0 56px 16px rgba(91, 124, 255, .35); }
+}
+
+/* Cards near the middle of the screen light up a bit */
+.card.lit { border-color: rgba(91, 124, 255, .55);
+  box-shadow: 0 0 30px -8px rgba(91, 124, 255, .5), inset 0 0 40px -20px rgba(91, 124, 255, .35); }
+.card.lit::before { -webkit-text-stroke-color: var(--accent); opacity: .3; }
+
+/* Reached nodes glow */
+.node.on { box-shadow: 0 0 10px 2px var(--accent); }
+
+@media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
