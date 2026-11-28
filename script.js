@@ -77,3 +77,17 @@ function draw() {
 }
 resize(); draw();
 addEventListener('resize', () => { resize(); if (reduce) draw(); });
+
+
+// Download panel: click a card (or its Show files button) to open or close it
+document.querySelectorAll('.card.has-files').forEach((card) => {
+  const btn = card.querySelector('.more');
+  const toggle = () => {
+    const open = card.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Hide files' : 'Show files';
+    setTimeout(update, 400); // card height changed, so refresh node and glow positions
+  };
+  btn.addEventListener('click', toggle);
+  card.addEventListener('click', (e) => { if (!e.target.closest('a, button')) toggle(); });
+});
