@@ -100,12 +100,22 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-
 
 
 /* Neon circle at the tip of the spine fill (position set in script.js) */
-.orb { position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px;
-  border-radius: 50%; background: #fff; pointer-events: none;
-  box-shadow: 0 0 100px 2px var(--accent), 0 0 18px 6px var(--accent), 0 0 40px 12px rgba(91, 124, 255, 0.363);
-  animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse {
-  50% { box-shadow: 0 0 8px 3px var(--accent), 0 0 26px 9px var(--accent), 0 0 56px 16px rgba(91, 124, 255, .35); }
+.orb {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #ffffff;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    0 0 8px 3px #ffffff,
+    0 0 18px 6px var(--accent),
+    0 0 40px 12px rgba(91, 124, 255, 0.45);
+  animation: pulse 2.4s ease-in-out infinite;
 }
 
 /* Cards near the middle of the screen light up a bit */
