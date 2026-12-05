@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Semester in Research</title>
-  <script>document.documentElement.className = 'js'; // lets CSS hide cards only when JS runs</script>
+  <script>document.documentElement.className = 'js';</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
@@ -14,14 +14,13 @@
 <body>
   <canvas id="bg" aria-hidden="true"></canvas>
 
-  <!-- Icon sprite: reused by the header and contact links -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <!-- HEADER: put your photo at assets/me.jpg. Edit name, tagline and the social links (USERNAME, email) here. -->
+  <!-- HEADER: photo at assets/me.jpg. Edit the tagline and the social links (USERNAME, email). -->
   <header class="hero">
     <img class="avatar" src="assets/me.jpg" alt="Portrait of Wasif">
     <div>
@@ -37,37 +36,23 @@
 
   <main>
     <section class="timeline" aria-label="Semester timeline">
-      <!-- The spine: grey track plus an accent fill whose height script.js sets on scroll -->
       <div class="spine" aria-hidden="true"><i class="fill"></i><i class="orb"></i></div>
 
       <ol>
-        <!--
-          HOW TO EDIT A CARD
-          - .date: the date label (shown on the opposite side of the card)
-          - data-n: the big faint number behind the card
-          - .sticker: any emoji
-          - .pill: course or paper type; h2: title; p: short description
-          - href: path to the paper's own page
-          Cards alternate left/right automatically (odd = left, even = right).
-        -->
-
-        <!-- 1. Paper card -->
+        <!-- 01 Literacy narrative -->
         <li class="item">
           <span class="node" aria-hidden="true"></span>
           <span class="date">Weeks 3–6, Sep 2026</span>
           <article class="card" data-n="01">
-            <span class="sticker" aria-hidden="true">🎨</span>
-            <span class="pill">Visual analysis</span>
-            <h2>Visual Analysis: Zainul Abedin’s Famine Sketch (1943)</h2>
-            <p>A close reading of Abedin’s sketches of the Bengal famine and how line and composition carry grief.</p>
-              <a href="pages/famine.html" aria-label="Read: Visual Analysis, Zainul Abedin’s Famine Sketch">Read</a>
-                <button class="more" type="button" aria-expanded="false" aria-controls="dl-1">Show files</button>
-                <div class="dl" id="dl-1"><div>
-              <a class="dl-btn" href="files/Visual_Analysis.docx" download>Download the document</a>
-            </div></div>
+            <span class="sticker" aria-hidden="true">📖</span>
+            <span class="pill">Literacy narrative</span>
+            <h2>Literacy Narrative</h2>
+            <p>A personal story about how I learned to read, write and use language.</p>
+            <a href="#paper-1" data-open="paper-1">Read</a>
+          </article>
         </li>
 
-        <!-- 2. Break card -->
+        <!-- 02 Break -->
         <li class="item">
           <span class="node" aria-hidden="true"></span>
           <span class="date">Mid Oct 2026</span>
@@ -77,41 +62,33 @@
           </article>
         </li>
 
-        <!-- 3. Paper card -->
+        <!-- 03 Visual analysis -->
         <li class="item">
           <span class="node" aria-hidden="true"></span>
           <span class="date">Weeks 8–12, Oct–Nov 2026</span>
           <article class="card" data-n="03">
-            <span class="sticker" aria-hidden="true">🏎️</span>
-            <span class="pill">Ethnography</span>
-            <h2>Ethnography: Asphalt 9 Discord Club</h2>
-            <p>An ethnography of a racing club on Discord: its norms, member roles and shared language.</p>
-            <a href="pages/asphalt9.html" aria-label="Read: Ethnography, Asphalt 9 Discord Club">Read</a>
-            <button class="more" type="button" aria-expanded="false" aria-controls="dl-3">Show files</button>
-            <div class="dl" id="dl-3"><div>
-              <a class="dl-btn" href="files/Research_Paper_Final_Draft_Asphalt9_Discord.docx" download>Download the document</a>
-            </div></div>
+            <span class="sticker" aria-hidden="true">🎨</span>
+            <span class="pill">Visual analysis</span>
+            <h2>Visual Analysis: Zainul Abedin’s Famine Sketch (1943)</h2>
+            <p>A close reading of Abedin’s sketches of the Bengal famine and how line and composition carry grief.</p>
+            <a href="#paper-3" data-open="paper-3">Read</a>
           </article>
         </li>
 
-        <!-- 4. Paper card -->
+        <!-- 04 Research paper -->
         <li class="item">
           <span class="node" aria-hidden="true"></span>
           <span class="date">Weeks 12–15, Nov–Dec 2026</span>
-          <article class="card has-files" data-n="04">
-            <span class="sticker" aria-hidden="true">📖</span>
-            <span class="pill">Literacy narrative</span>
-            <h2>Literacy Narrative</h2>
-            <p>A personal story about how I learned to read, write and use language.</p>
-            <a href="pages/literacy.html" aria-label="Read: Literacy Narrative">Read</a>
-            <button class="more" type="button" aria-expanded="false" aria-controls="dl-4">Show files</button>
-            <div class="dl" id="dl-4"><div>
-              <a class="dl-btn" href="files/Literacy_narratives.docx" download>Download the document</a>
-            </div></div>
+          <article class="card" data-n="04">
+            <span class="sticker" aria-hidden="true">🏎️</span>
+            <span class="pill">Research paper</span>
+            <h2>Research Paper: Asphalt 9 Discord Club</h2>
+            <p>How role structures and scheduling shape the newcomer experience in a Discord racing club.</p>
+            <a href="#paper-4" data-open="paper-4">Read</a>
           </article>
         </li>
 
-        <!-- 5. Break card -->
+        <!-- 05 Break -->
         <li class="item">
           <span class="node" aria-hidden="true"></span>
           <span class="date">Dec 2026 – Jan 2027</span>
@@ -123,7 +100,6 @@
       </ol>
     </section>
 
-    <!-- CONTACT: change the email in the button and the social links -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact me</h2>
       <p>Have a question about my research, or want to work on something together? Send me a message.</p>
@@ -136,5 +112,185 @@
     </section>
   </main>
 
+  <!-- ============ PAPER POPUPS ============ -->
+
+  <!-- paper-1: Literacy narrative -->
+  <dialog id="paper-1" aria-labelledby="paper-1-t">
+    <div class="dhead">
+      <div>
+        <span class="pill">Literacy narrative</span>
+        <h2 id="paper-1-t">Literacy Narrative</h2>
+      </div>
+      <button class="close" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="body">
+      <h3>Finding My Voice: Beyond the Stutter</h3>
+
+      <p>From a very young age, I have had a huge problem; I couldn't communicate well. I can't remember the time when I didn't have to speak twice for someone to understand what I was saying. My parents were very worried about me, about how I'm going to get through this life. At first, they thought that sending me to school would solve the problem. But unfortunately, a bigger problem arose. I was the most introverted kid in the class. I couldn't even ask my teacher when I had to go to the washroom.</p>
+
+      <p>Then I went to high school, where I met some good friends who invited me to join their English club, where I could speak English and improve my speaking skills.</p>
+
+      <p>One good thing was that, when I was speaking English, the club taught me to speak it fluently. It provided a structure for speaking, and following it made it much easier for me to convey my thoughts in a well-mannered way so the listener could understand what I was going to say. It took a lot of time, but through day-by-day practice, I eventually got to the point where I could talk with someone, and they could understand me on the first try. It is not a breakthrough, but it was a very big deal for me.</p>
+
+      <p>Then I kept going. I was very motivated. I've talked with many people. I was having so much fun talking to people. Going on talking nonstop really made me feel like a totally different person. My heart used to beat very fast, not because of nervousness, but because of joy in my mind that I’m actually talking, the words that people can really understand.</p>
+
+      <p>When I was talking with my high school classmates, they could not believe how much I had improved myself. Although my speech was not perfect for my debate competition, it was at least decent enough to be understood, which was a very big deal for me.</p>
+
+      <p>Later, I tried to get into some club debates where I could face off against beginner speakers who had just learned English. That helped me build confidence in someone at my level. Day by day, I participated in each competition, and that helped me build momentum to win, to try, and to learn something new. I grew a lot in that club, and soon enough, I got noticed by my club President, Mr. Ali.</p>
+
+      <p>Recently, I've been speaking for hours. I improved a lot from my nervousness. My mom is proud of me, and so is my club President, Mr. Ali. He has signed me up for a club debate competition. If I get the chance to go back in time and say to the younger version of myself that you will be selected for the biggest debate competition in the country, I will laugh it off. I mean, I'm still having a hard time believing it myself.</p>
+
+      <p>Mr. Ali told me, "Yes, you might have stuttered, but the way you brought up the topic, the way you debated, the way you countered every single argument, it was marvelous. I have never heard anything like it in this entire club. I was very impressed by you, but you need slight improvement. Don't let the small mistakes erase all your progress. I'm very proud of how far you've come. I'm very happy for your milestone, and I really hope you move forward."</p>
+
+      <p>And that sole sentence of motivation, that sole sentence of encouragement, changed my entire mindset. Yes, I was broken, devastated by a mistake I couldn't undo, but hearing my club president say those words made me feel like I was breathing again. It gave me a feeling of confidence that I've never felt before. Something in me became a warrior.</p>
+
+      <p>Moving forward, my progress was unmatched. There was no one in the club at my level, not because I was gifted naturally, but because I refused to stop showing up. I attended every class I could, debated with my club members, with TAs, even with the club president himself, the man who had rebuilt my mindset. I stayed undefeated round after round, each debate was more perfect than the last, until people started to notice. Even the president struggled to explain how much I had changed.</p>
+
+      <p>And then, the final day for the competition arrived.</p>
+
+      <p>The final round came faster, way faster than I expected it to be. Across the table sat a senior from another club, someone who had already beaten two of the strongest speakers in the room. The topic was: "Should social media platforms be held legally responsible for user-generated content?" My hands were steady, but my heart wasn't.</p>
+
+      <p>Then it was my turn for the debate. I walked up to the stage. There were thousands of people in front of me. It was a very big event, and the biggest stage I have been on in my life. The previous one was way smaller than this one.</p>
+
+      <p>I started my speech with an introduction, then went on to counter some of the debate topics he had pulled up. On and on, the flow was very fine, but then it happened. Mr. Ali had warned me multiple times about the part where I used to stutter a lot, and I repeated that mistake. Instead of falling for that trap, getting silent, and freezing in the middle, I slowed down. I repeated the sentence, then continued my debate.</p>
+
+      <p>In the meantime, I looked at one of the judges. He looked at me, noted, and wrote something down. After the debate, I was confident that it was good, but that one moment, that one stutter, made me feel a bit more frightened, something like PTSD. I calmed myself. I was happy with my performance. I didn't want to talk with anyone. I didn't go to my parents. I didn't go to my president. I was silent in my room, all alone.</p>
+
+      <p>And then the most intensive part: the result was announced, and it was on the billboard. To my very surprise, I was one of them. My name was at the top of the list and the rank, and I got the highest mark among all participants and candidates. I couldn't believe it. I was thinking it might be another person. I might be hallucinating. I might see something wrong, but no, it was me.</p>
+
+      <p>From behind the curtain, I have seen Mr. Ali in the very front seat, clapping as he owned it by himself. Then I tried to walk onto the stage, and I saw Mr. Ali running towards me. He hugged me and kissed my forehead and congratulated me, just like a mom seeing her kid after the kid had been lost in the forest. I was so happy.</p>
+
+      <p>I received the prize, and then I saw my mom call. Behind the phone I could hear my mom almost in tears. She was waiting for me to come back home.</p>
+
+      <p>Then I came back home. My mom hugged me. She threw her arms around me as if she was reassuring herself that the quiet, terrified child who once couldn't ask to leave the classroom had truly conquered the biggest stage in the country. My father was delighted. His eyes were shining, wiping away his own tears. We didn't need to speak that many words that night. We were satisfied enough to make it.</p>
+
+      <p>When I look back, the mistake I made at that stage is not a mistake anymore. It was proof of how far I’ve come. My perfection was not the reason why I won; it was because I didn't let my stutter stop me. I learned to pause, take a breath, and keep going. The fire inside me didn't ignite when I finally stopped stuttering. It was born the second I decided to speak anyway.</p>
+    </div>
+    <div class="dfoot">
+      <a class="btn" href="Portfolio_English/files/Literacy_narratives.docx" download>Download the document</a>
+    </div>
+  </dialog>
+
+  <!-- paper-3: Visual analysis -->
+  <dialog id="paper-3" aria-labelledby="paper-3-t">
+    <div class="dhead">
+      <div>
+        <span class="pill">Visual analysis</span>
+        <h2 id="paper-3-t">Visual Analysis: Zainul Abedin’s Famine Sketch (1943)</h2>
+      </div>
+      <button class="close" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="body">
+      <h3>Giving Famine a Face: A Visual Analysis of Zainul Abedin's Famine Sketch (1943)</h3>
+
+      <p>Art can convey things that cannot be expressed in words. Statistics, however, tend to become abstract at some stage, and the 1943 Bengal Famine is a striking instance of this. Millions of people starved to death during World War II, and historians have linked the disaster to wartime colonial policy rather than to natural scarcity alone. It is very hard to imagine a death toll on such a scale. Although history books provide the figures, Zainul Abedin gives us a face. At that time, he was in Calcutta and, rather than staying away from the situation, he went out into the streets and saw what he saw using the materials he had.</p>
+
+      <p>The drawing that Abedin produced at that time, Famine Sketch (1943), is in ink on paper and depicts a single starving person (see Fig. 1). Although it might at first appear crude and incomplete, it is in fact an example of protest art and social realism. Its impact is achieved through vigorous linework, the space surrounding the figure, and the emotion it evokes. By using jagged lines, an empty composition, and makeshift materials, Abedin's Famine Sketch transforms an unimaginable number of deaths into a single visible body, making its audience realize that starvation is the consequence of a government that had ceased to protect its people.</p>
+
+      <p>To see why the drawing has such an effect, we have to consider the rhetorical situation that Abedin found himself in when he made it. Instead of working in a studio from memory, he was out on the streets of Calcutta, drawing down what he saw as the crisis developed. He aimed to give testimony, not to create decorative images. The fact that this was his aim was important, since a famine can easily be mistaken for a natural disaster, and Abedin later clearly distinguished between floods, which are part of nature, and famine, which is the result of human decisions ("Fifty Years"). He was drawing for two different audiences at once: the people nearby who were experiencing the famine themselves and the British government, which needed to see the real consequences of its wartime policies. When his sketches of the famine were shown in 1944, they also reached a broader audience and earned him wide acclaim (British Museum).</p>
+
+      <p>The war did, in fact, impose a serious limitation. Since art materials were difficult to obtain, Abedin had no choice but to make do with cheap brown wrapping paper and ink he produced by burning charcoal (British Museum). This was not a deliberate choice of style; it was the only possibility open to him. Ultimately, however, the constraint proved advantageous, as the crude, makeshift materials gave the drawing a more urgent appearance than a perfectly finished oil painting could.</p>
+
+      <p>The most obvious aspect visually is the roughness of the lines. The composition depicts one figure crouching on the ground, bent forward almost as if it were an animal, with something being brought to its mouth. Rather than employing soft curves, Abedin uses thick, jagged, and sharp lines, causing the figure to appear broken rather than smooth. The spine sticks out from the back, the limbs are far too thin, and both the ribs and the face are sunken. Since the ink lines appear to have been done quickly, the entire drawing has a nervous, chaotic atmosphere rather than a calm one. This effect seems to have been deliberately achieved. By not making the drawing pleasant, Abedin uses the technique itself to illustrate the violence of starvation: the jagged lines resemble bones about to break through the skin, making the image very uncomfortable to look at (see Fig. 2).</p>
+
+      <p>The work conveys the same message. There is no background—no streets, no people, no sky, in fact nothing whatever. The figure stands completely by itself on a blank page. By eliminating all other elements, Abedin intensifies the sense of isolation. It implies that this person and millions like him were left behind by a government meant to look after them and were thus compelled to suffer on their own. The contrast between the dark ink and the blank paper also draws the viewer's attention to the darkest, most sunken areas of the figure. Since the figure is seen from a low angle, the viewer ends up standing beside it rather than looking at it from a distance. Moreover, by placing the figure on an empty page, the historical event becomes a direct question for the viewer: where are all the others?</p>
+
+      <p>The emotional impact of the picture is based on pathos, that is, it appeals to the viewer's emotions. Rather than just displaying a starving person, it causes the viewer to feel some emotion. The fact that the figure has drawn its knees up to its chest in a defensive posture leads to an almost instinctive response. The drawing, therefore, manages to take something enormous and difficult to imagine, namely, complete famine. It turns it into the situation of a single person who is merely trying to get through life. Where there would be figures showing statistics, the viewer is given instead one individual to respond to.</p>
+
+      <p>Logos is also there. The anatomical features, for example, the visible joints, the prominent spine, and the thin face, serve as evidence, and it is hard to overlook what is going on when the evidence is right before you. The drawing makes its case by providing documentation: the body shows the outcome, and the viewer is then left to consider what must have caused it. This question does have an answer in the historical record, as scholars have demonstrated that the famine was caused by failures in access and in policy rather than by a total absence of food (Sen).</p>
+
+      <p>Ethos operates more discreetly; Abedin's credibility derives from the materials he uses and his personal presence. Since the drawing was created on packing paper during the crisis, the rough texture and the hurried style indicate to the viewer that it is a record of what actually happened, not a performance. A finely finished studio painting would lead people to admire the artist's technique; this sketch, on the other hand, encourages trust in the artist as a witness.</p>
+
+      <p>Given the sketch's aim, it is very effective. Abedin didn't need costly materials or a perfect technique to create such a powerful image. By using just wrapping paper and charcoal ink, he managed to depict one of the most catastrophic moments in the region's history and made it impossible to look away. The simple lines, along with the space surrounding the figure, achieve more than any well-executed painting could.</p>
+
+      <p>There is, though, a limitation. Although the drawing clearly depicts suffering, it does not identify the cause. If it has no title or historical background, a viewer could interpret it as a general symbol of hunger rather than as an accusation directed at a particular government. The political message of the image, therefore, in part relies on the knowledge that Abedin's audience already had and on the way in which the work is displayed and described. Nevertheless, this limitation is minor compared with what the image achieves, since it is the emotional and evidential impact of the figure that prompts a viewer to seek the cause.</p>
+
+      <p>The sketch continues to serve as a record of the Bengal Famine and acts as a warning—that is, if a government stops giving a damn about the people it is supposed to protect, this is exactly what occurs.</p>
+
+      <h3>Works Cited</h3>
+      <p>"Abedin, Zainul." <em>Art History Project</em>, www.arthistoryproject.com/artists/zainul-abedin/.</p>
+      <p>"Abedin, Zainul." <em>Banglapedia: National Encyclopedia of Bangladesh</em>, en.banglapedia.org/index.php/Abedin,_Zainul.</p>
+      <p>British Museum. <em>Drawing of the Bengal Famine of 1943, attributed to Zainul Abedin</em>. Object no. A_2012,3027.1, www.britishmuseum.org/collection/object/A_2012-3027-1.</p>
+      <p>"Fifty Years without Zainul Abedin." <em>The Daily Star</em>, www.thedailystar.net/culture/entertainment/news/the-artist-who-documented-collapse-and-endurance-4181381.</p>
+      <p>Mukherjee, Janam. <em>Hungry Bengal: War, Famine, Riots and the End of Empire</em>. Oxford UP, 2015.</p>
+      <p>Sen, Amartya. <em>Poverty and Famine: An Essay on Entitlement and Deprivation</em>. Clarendon Press, 1981.</p>
+    </div>
+    <div class="dfoot">
+      <a class="btn" href="Portfolio_English/files/Visual_Analysis.docx" download>Download the document</a>
+    </div>
+  </dialog>
+
+  <!-- paper-4: Research paper -->
+  <dialog id="paper-4" aria-labelledby="paper-4-t">
+    <div class="dhead">
+      <div>
+        <span class="pill">Research paper</span>
+        <h2 id="paper-4-t">Research Paper: Asphalt 9 Discord Club</h2>
+      </div>
+      <button class="close" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="body">
+      <h3>How Role Structures and Scheduling Shape the Newcomer Experience in an Asphalt 9 Discord Racing Club</h3>
+      <div style="margin:-.4rem 0 1.4rem;color:var(--muted);font:500 .95rem 'Bricolage Grotesque',system-ui,sans-serif">Wasif Mahi · Hamad Bin Khalifa University (HBKU) · 2026</div>
+
+      <h3>Abstract</h3>
+      <p>Some online gaming groups function less as a loose collection of friends and more as a small organisation. This study looks at a Discord racing club for the mobile game Asphalt 9: Legends (c.100-200 members) and asks how the club's role structure and scheduling system impact the new member experience and their relationship to the club's future plans. A survey of 20 members, interviews with 3 role holders and members and two weeks of observation of the public channels was used. The findings are that 55% of respondents felt the roles and rules of the club were clear when they joined and 65% felt their workload was fair. The interviewees explained that the roles had developed organically as active members stepped up into them. The club runs on a weekly announcement, a calendar ping and a backup pool. The number of specialist channels can be overwhelming at first but is mitigated by the friendly pings and pinned guides. The club's aims are to build a competitive esports squad, run community wide tournaments and maintain a steady base of casual racers. The findings suggest that a visible, informally developed role structure can support newcomers when veterans actively orient them, although the small sample limits how far these conclusions extend.</p>
+
+      <h3>Introduction</h3>
+      <p>Online gaming is frequently viewed as something you do by yourself or with a couple of mates. Some gaming groups however operate more like small organisations. The group I've selected for this project is a racing club who are all on Discord and play Asphalt 9: Legends (the mobile racing game from Gameloft). The server has somewhere between 100 and 200 members and is actually a lot more structured than you'd expect when you first glance at it. There are mods, there's a clan esports team, there are people who do the stats and the finance, and there are people who do the times so that everyone knows when the races and events are.</p>
+      <p>This is a very good example of a discourse community. Swales defines a discourse community as a group of people with a shared goal, who have a way of communicating with each other and who use a special vocabulary<sup>1</sup>. The club ticks all three boxes. They have a shared goal (to race together and race as a team), they communicate via Discord (channels, announcements, schedules), and they have their own jargon for events, rankings and roles. The fact that it's an entirely online community means everything they do is textual so it's a very good community to study.</p>
+      <p>My own interest in the club comes from having spent some time in the server. I'm not coming to it cold at all, I've certainly seen the surface of it. You can see people showing up and sticking to their roles. The bit that I don't understand at all is how those roles were established in the first place, who gets to decide who does what and how a club of this size is able to keep going week in week out. I'm also very interested in the human element. It could be quite daunting to join a server where everyone seems to already know their job, or it could be completely relaxed and I didn't know which it would be. I also wanted to know where the club sees itself in the future and how far the leadership are willing to go.</p>
+      <p>My research question is: how do the role structures and the scheduling system within this Asphalt 9 club on Discord impact the experience of a new member joining the club and how do they relate to the club's aspirations for the future? My initial version of the question was just “how is the club structured?" which was far too broad and would have simply resulted in a list of roles. By linking the structure to the newcomer experience and to the club's future ambitions I ended up with something that I could actually analyse. To answer it, I combined a survey of club members, interviews with three role holders and members, and observation of the club's public channels.</p>
+
+      <h3>Literature Review</h3>
+      <p>Researchers haven't written about this exact club, but there is useful work on the three things my project is predicated on: how volunteer moderators run Discord communities, how online groups deal with new members and how roles emerge in esports. Putting those three together gives a good sense of what's already been written and where my project can contribute.</p>
+      <p>First up is moderation on Discord. Jiang et al.<sup>2</sup> interviewed 25 volunteer moderators of voice based Discord communities and concluded that voice fundamentally changes what moderation is. It creates entirely new forms of rule breaking (e.g. disruptive noise) and makes evidence gathering a near impossibility as speech is gone the instant it's spoken.<sup>2</sup> Moderators are therefore very much reliant on hearsay<sup>2</sup> and first impressions. That's relevant to my club as it shows that the platform itself shapes what moderation is and what moderators can do. So part of the club's role structure may simply be a consequence of Discord making certain things very difficult. Seering et al.<sup>3</sup> take a broader view of moderation, again via interviews with moderators, and develop a model of three processes: becoming a moderator, doing the moderation and then shaping the rules and the community over time. They argue that human moderators remain at the heart of community development even as more of the work is done by algorithms.<sup>3</sup> That's directly relevant to one of my interview questions about how you end up in a role and it leads me to a question I can test: were the club moderators formally appointed or did they simply work their way into the role?</p>
+      <p>The second area is how communities deal with new members. Kiene et al.<sup>4</sup> looked at the NoSleep community on Reddit which saw a massive influx of new members. The "Eternal September” theory is that a flood of new members is detrimental to community culture, but the authors argue that this is not the case here.<sup>4</sup> NoSleep managed to survive because the community leaders were very consistent in enforcing the norms, the existing members were actively involved in moderation and the technical infrastructure was in place to support the norms.<sup>4</sup> They do point out the trade-offs involved in that approach so it's not presented as a panacea. This is relevant to my project as it shows that the new member experience is a function of who is doing the welcoming and what the systems are. That's precisely what my survey question on the clarity of the roles on joining and my observation of the greetings was designed to capture. It also illustrates the ongoing debate in the field as to whether new members are a threat to the community or whether a well organised community can simply absorb them.</p>
+      <p>The third area is the organisation of esports. Watson et al.<sup>5</sup> interviewed 14 head coaches of professional League of Legends teams and concluded that esports coaching should be studied in its own right rather than as a form of traditional sport coaching. Their themes were the absence of a formal career and education pathway, a review-plan-do cycle underpinned by the pressure to win and a very complex technological and global working environment.<sup>5</sup> A club around a mobile racing game is obviously not a professional League of Legends team so you can't just apply those findings. The point about the lack of a formal pathway is however relevant in that it suggests that the roles in esports-style organisations tend to be informally developed.<sup>5</sup> I've compared that with the way the roles in our club actually came about.</p>
+      <p>Taken together these studies leave a gap. The moderation work is all about voice communities and big platforms like Reddit. The esports work is about professional teams. I didn't come across any work on a small to medium sized Discord club around a mobile racing game where you have moderators, an esports team, stats/finance roles and schedulers all in the same server. There's no work that I could find that looks at that kind of structure and links it to the experience of joining and to where the group is going. My own research is a tiny bit of an attempt to fill that gap by looking at how the structure and scheduling of one club impacts the newcomer experience and the group's future plans.</p>
+
+      <h3>Methods</h3>
+      <p>I picked this club for three reasons. Firstly I'd already been in the Discord server so I was familiar with the channels and the way of speaking in them and could therefore ask properly informed questions. Secondly it's an extremely well organised mobile gaming club in terms of the roles it has (moderator, esports, stats, finance, schedule etc) which made it a very good case for looking at role structure. Thirdly everything that happens in the club is in text channels so it was possible to observe without having to record anyone. For the purposes of anonymity I didn't use any usernames in this paper and all participants are referred to solely by their role or length of membership.</p>
+      <p>I put together an online survey and posted it in the server's general chat after getting the admin's ok. By posting it in the general chat it was open to anyone to see and answer, which of course meant that people chose themselves to respond to it (a constraint I come back to in the conclusion). It picked up 20 responses.</p>
+      <p><strong>Survey questions</strong></p>
+      <p>1. How long have you been a member of the club? (less than one month, one to six months, more than six months)</p>
+      <p>2. What's your role in the club? (regular member, moderator, esports member, stats, finance, scheduling, other)</p>
+      <p>3. Right at the start, how clear were the club's roles and rules? (1 = very confusing, 5 = very clear)</p>
+      <p>4. Do you feel the amount of work/time the club is expecting of you is reasonable? (yes, somewhat, no)</p>
+      <p>5. What, if anything, would you alter about the club? (open-ended)</p>
+      <p>I also spoke to three people who had been selected to cover the various roles in the club: one person as a server moderator, one person who does both the scheduling and the stats, and one person who had only just joined in the last month. That gave me a good spread of perspectives on how the club is run, how events are put together and what it's like from the point of view of a fresh face. The interviews were all done via text and via zoom and the questions were tailored to each person's role. I did a bit of probing where an answer wasn't entirely clear, particularly around how role conflicts are dealt with behind the scenes.</p>
+      <p><strong>Interview questions</strong></p>
+      <p>1. How did you end up in your position and how were the roles determined in the club?</p>
+      <p>2. How are the races and events scheduled and what happens if someone can't make a race?</p>
+      <p>3. How would you describe your first few weeks in the club?</p>
+      <p>4. Where do you see the club in the next two to three years?</p>
+      <p>5. How are disagreements or conflicts over roles resolved?</p>
+      <p>Finally I went through the club's public channels for two weeks (the announcements, the general chat, the event and schedule channels). I used a very simple checklist which looked at how schedules and decisions were communicated, whether new members were welcome and whether you needed to ask questions in order to get your head around things. I was only looking at the public text channels and didn't participate in any private conversations.</p>
+
+      <h3>Results</h3>
+      <p>20 completed the survey. Figure 1 shows their length of membership. 4 (20%) had been members for less than a month, 9 (45%) for one to six months and 7 (35%) for more than six months. The sample is therefore skewed towards those who have been in the club long enough to know it, but it does include a group of four very recent joiners whose first impressions are still very much fresh.</p>
+      <p>12 of the respondents (60%) described themselves as regulars. The others were moderators (3), esports (2), stats (1), finance (1), scheduling (1) and other (1). So we have a mix of the general membership and the people who actually run the club. They were then asked to rate how clear the roles and rules were when they first joined, on a scale from 1 (very confusing) to 5 (very clear). Figure 2 shows the distribution of those ratings.</p>
+      <p>The key point from Figure 2 is that the majority of respondents found the roles and rules to be clear at the start. 11 of the 20 (55%) gave them a score of 4 or 5 and the average was 3.5 out of 5. Five (25%) gave a score of 3 (neutral) and only four (20%) gave a score of 1 or 2. This is pertinent to the question of whether a visible role structure is of any benefit to a new member. It seems to be of benefit to most, although a minority still found it a bit confusing which suggests that it's not equally easy for everyone to read. Members were also asked whether they felt the workload that the club expected of them was fair. Figure 3 shows their responses.</p>
+      <p>Fig 3 shows that 13 of the 20 (65%) thought their workload was fair, 5 (25%) thought it was fairly fair and just 2 (10%) thought it was not. In other words very few members see the time commitment as a problem and it suggests the scheduling system doesn't place too much of a burden on any one individual. The most common responses to the open ended question as to what members would change related to the frequency of communication and more flexibility around the events.</p>
+      <p>The interviews gave us a good insight into how the structure works. The moderator described how the roles just evolved as the server grew with the more active members being the ones who ended up taking on the management of the community.<sup>3,5</sup> The member responsible for scheduling explained that races are arranged via a fixed weekly announcement and a calendar ping. If someone can't make a race then a substitute is taken from the list or the backup pool with absolutely no hassle. The member who had just joined described the first few weeks as a bit overwhelming due to the sheer number of specialist channels, but said the friendly pings and the pinned guides made it all quite manageable<sup>4</sup>. In terms of ambitions over the next 2-3 years the interviewees had three things they wanted to achieve: build out the competitive esports squad, run community wide tournaments and maintain a solid, active base of casual racers.</p>
+      <p>The observation was the same. Over a two week period the public channels were utterly straightforward to navigate without any questions being asked. The leadership posted schedules and decisions very clearly in the main announcement feed and the veteran members were always on hand to welcome and orient the new members. It was a very friendly, relaxed channel with the business of running the racing events very much part of the mix.</p>
+      <p>The three data sources are consistent. The survey showed the majority of respondents found the structure clear and the workload fair. The interviews provide the background to how the structure came about and how it works in practice. The observation confirms that information is easy to find and that new members are welcomed. The comment from the recent joiner that the channels seemed daunting is borne out by the 20% of survey respondents who found the roles and rules confusing. That same interview also provides the explanation for why that might not be the case in practice: the pings, the pinned guides and the welcoming veterans. The club's aims are in line with its structure. Growing an esports roster and running tournaments would depend on the scheduling, stats and finance roles that already exist, while the aim of keeping casual racers suggests that leaders want the structure to support a broad membership rather than only a competitive core.</p>
+
+      <h3>Conclusion</h3>
+      <p>My research question asked how the role structures and scheduling system of an Asphalt 9 Discord club affect the experience of a new member and how they relate to the club's future aspirations. Based on my primary research, the structure seems to help newcomers more than it hinders them. Most survey respondents found the roles and rules clear when they joined and considered the workload fair, and both the interviews and the observation showed that welcoming practices such as pings, pinned guides and orienting veterans help people find their feet. The structure is not frictionless, since a minority found it confusing and a recent member found the number of channels daunting at first. The club's stated ambitions to expand its esports roster, hold tournaments and keep its casual base depend on the same roles and scheduling system that newcomers encounter on arrival.</p>
+      <p>Secondary research helps interpret these findings. The moderator's account that roles developed as active members stepped up matches the process Seering et al.<sup>3</sup> describe of how people become moderators and gradually shape a community, and it supports the idea from Watson et al.<sup>5</sup> that esports-style groups often lack formal pathways into roles. This comparison should be made carefully, because Watson et al.<sup>5</sup> studied professional coaches rather than a mobile racing club. My results also relate to Kiene et al.<sup>4</sup>, who found that a community absorbed a surge of newcomers because norms were enforced consistently and systems supported them. The pings, pinned guides and welcoming veterans in this club resemble that kind of support, although my study cannot show that they are the reason newcomers adjust well. Unlike Jiang et al.<sup>2</sup>, I observed only text channels, so I cannot say whether voice chat creates the moderation difficulties they describe in this club.</p>
+      <p>The study has clear limitations. It had only 20 survey responses from members who chose to answer, so the results may over-represent active members who are comfortable with the club. Only four respondents had joined within the last month, and I interviewed only one recent joiner, so the newcomer perspective is thinner than the perspective of established members. I also had no access to people who left the club or never joined, whose experiences might differ. Future research could interview more casual members who hold no formal role, compare this club with other mobile gaming clubs, include voice channels, and follow newcomers over their first months to see how their experience changes. What remains to be discovered is how the club's ambitions will affect its balance between casual and competitive members as it grows.</p>
+
+      <h3>References</h3>
+      <p>1. Swales, J. M. (1990). <em>Genre analysis: English in academic and research settings</em>. Cambridge University Press.</p>
+      <p>2. Jiang, J. A., Kiene, C., Middler, S., Brubaker, J. R., &amp; Fiesler, C. (2019). Moderation challenges in voice-based online communities on Discord. <em>Proceedings of the ACM on Human-Computer Interaction, 3</em>(CSCW), Article 55, 1–23. https://doi.org/10.1145/3359157</p>
+      <p>3. Seering, J., Wang, T., Yoon, J., &amp; Kaufman, G. (2019). Moderator engagement and community development in the age of algorithms. <em>New Media &amp; Society, 21</em>(7), 1417–1443. https://doi.org/10.1177/1461444818821316</p>
+      <p>4. Kiene, C., Monroy-Hernández, A., &amp; Hill, B. M. (2016). Surviving an “Eternal September”: How an online community managed a surge of newcomers. In <em>Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems</em> (pp. 1152–1156). ACM. https://doi.org/10.1145/2858036.2858356</p>
+      <p>5. Watson, M., Smith, D., Fenton, J., Pedraza-Ramirez, I., Laborde, S., &amp; Cronin, C. (2025). Introducing esports coaching to sport coaching (not as sport coaching). <em>Sports Coaching Review, 14</em>(2), 263–282. https://doi.org/10.1080/21640629.2022.2123960</p>
+    </div>
+    <div class="dfoot">
+      <a class="btn" href="Portfolio_English/files/Research_Paper_Final_Draft_Asphalt9_Discord.docx" download>Download the document</a>
+    </div>
+  </dialog>
 </body>
 </html>
